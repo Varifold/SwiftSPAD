@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swiftspad"
+version = "0.1.0"
+description = "SwiftSPAD: a lightweight learnable frontend for binary SPAD frames, with pluggable backbones and datasets"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Ville Karlsson" }]
+keywords = ["SPAD", "single-photon imaging", "image restoration", "PyTorch"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.22",
+    "pyyaml>=6.0",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+video = ["opencv-python-headless>=4.5"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+swiftspad = "swiftspad.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+# Three groups of 8 frames, one SwiftSPAD output per group, fused by a backbone that sees (B, G, C, H, W):
+#   swiftspad train -c examples/grouped_backbone.yaml
+_base_: ../configs/toy.yaml
+experiment: toy_grouped
+frontend:
+  type: swiftspad
+  num_frames: 8
+  groups: 3
+  channels: 4
+  kernel_size: 5
+backbone:
+  _delete_: true
+  name: examples/custom_backbone.py:GroupFusionNet
+  flatten_groups: false
+  groups: 3
+  width: 32

@@ -1,0 +1,9 @@
+# Your own backbone from a file (run from the repository root after python examples/make_toy_data.py data/toy):
+#   swiftspad train -c examples/custom_backbone.yaml
+_base_: ../configs/toy.yaml
+experiment: toy_tinyresnet
+backbone:
+  _delete_: true                                  # do not inherit the U-Net arguments
+  name: examples/custom_backbone.py:TinyResNet   # or my_package.models:TinyResNet if it is importable
+  width: 32
+  blocks: 4

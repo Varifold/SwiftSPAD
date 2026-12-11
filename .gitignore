@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Data, runs and weights stay out of the repository (anchored to the top folder, so that
+# src/swiftspad/data/ is still tracked)
+/data/
+/experiments/
+/runs/
+*.pth
+*.pt
+*.ckpt
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

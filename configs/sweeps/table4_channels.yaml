@@ -1,0 +1,11 @@
+# Channel ablation (Table 4): frame averaging vs. SwiftSPAD with 1-16 channels, three seeds each.
+#   swiftspad sweep configs/sweeps/table4_channels.yaml --dry-run
+base: ../imnet_unet.yaml
+name: table4_channels
+grid:
+  frontend.type: [mean, swiftspad]
+  frontend.channels: [1, 2, 4, 8, 16]
+  seed: [0, 1, 2]
+short_names:
+  frontend.type: fe
+  frontend.channels: C

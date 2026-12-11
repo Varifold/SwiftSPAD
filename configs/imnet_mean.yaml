@@ -1,0 +1,8 @@
+# Frame-averaging baseline with the same U-Net ("U-Net" rows of Tables 2 and 4).
+_base_: imnet_unet.yaml
+experiment: imnet_unet_mean
+frontend:
+  _delete_: true        # replace the SwiftSPAD arguments instead of merging with them
+  type: mean
+  num_frames: 24
+  channels: null        # set e.g. 4 to project the average to 4 channels with a learnable 1x1 convolution

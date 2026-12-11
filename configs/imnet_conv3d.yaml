@@ -1,0 +1,5 @@
+# Full 3D-convolution frontend, the reference of the efficiency comparison (Table 3).
+_base_: imnet_unet.yaml
+experiment: imnet_unet_conv3d
+frontend:
+  type: conv3d

@@ -1,0 +1,36 @@
+# SwiftSPAD + U-Net on moving crops of still images (the "Simulated IMNET" setting of the paper).
+# Expects data/imagenet/Train and data/imagenet/Test with image files (any sub-folder structure).
+experiment: imnet_unet_swiftspad
+seed: 0
+
+frontend:
+  type: swiftspad
+  num_frames: 24        # M, binary frames per sample
+  channels: 4           # C, output channels
+  kernel_size: 5        # K, spatial kernel is K x K
+
+backbone:
+  name: unet
+  depths: [64, 128, 256]
+
+data:
+  batch_size: 16
+  num_workers: 8
+  train:
+    name: moving_crops
+    root: data/imagenet
+    crop_size: 256
+    max_velocity: 0.5   # pixels per frame
+    motion: linear      # linear | nonlinear | mixed (the paper's IMNET data had both linear and non-linear motion)
+  val:
+    name: moving_crops
+    root: data/imagenet
+    crop_size: 256
+    # max_items: 1000   # validate on a fixed subset to save time
+
+train:
+  epochs: 100
+  optimizer: adam
+  lr: 1.0e-4
+  loss: l1
+  val_every: 5

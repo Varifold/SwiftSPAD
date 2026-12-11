@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "SwiftSPAD"
+type: software
+authors:
+  - family-names: Karlsson
+    given-names: Ville
+preferred-citation:
+  type: conference-paper
+  title: "A Lightweight Frontend for Efficient SPAD Image Restoration"
+  authors:
+    - family-names: Karlsson
+      given-names: Ville
+    - family-names: Krahn
+      given-names: Maximilian
+    - family-names: Suonsivu
+      given-names: Aleksi
+    - family-names: Acar
+      given-names: Erman
+    - family-names: Kämäräinen
+      given-names: Joni
+  collection-title: "2026 IEEE International Conference on Image Processing (ICIP), Satellite Workshop on Time-Resolved Computational Imaging"
+  publisher:
+    name: IEEE
+  year: 2026

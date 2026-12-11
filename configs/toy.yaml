@@ -1,0 +1,33 @@
+# Under a minute on a CPU: python examples/make_toy_data.py data/toy, then
+#   swiftspad train -c configs/toy.yaml
+experiment: toy
+seed: 0
+device: auto
+
+frontend:
+  type: swiftspad
+  num_frames: 24
+  channels: 4
+  kernel_size: 5
+
+backbone:
+  name: unet
+  depths: [16, 32]
+
+data:
+  batch_size: 8
+  num_workers: 0
+  train:
+    name: moving_crops
+    root: data/toy/images
+    crop_size: 64
+  val:
+    name: moving_crops
+    root: data/toy/images
+    crop_size: 64
+
+train:
+  epochs: 30
+  lr: 1.0e-3
+  val_every: 5
+  log_every: 0

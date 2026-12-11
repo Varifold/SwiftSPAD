@@ -1,0 +1,14 @@
+# Your own dataset from a file:
+#   python examples/custom_dataset.py data/toy/pairs
+#   swiftspad train -c examples/custom_dataset.yaml
+_base_: ../configs/toy.yaml
+experiment: toy_custom_dataset
+data:
+  train:
+    _delete_: true
+    name: examples/custom_dataset.py:PairedStackDataset
+    root: data/toy/pairs
+  val:
+    _delete_: true
+    name: examples/custom_dataset.py:PairedStackDataset
+    root: data/toy/pairs
